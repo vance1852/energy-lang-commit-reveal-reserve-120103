@@ -1,0 +1,109 @@
+{
+  "worlds": {
+    "a": {
+      "band": "low",
+      "wind": 1,
+      "inflow": 2
+    },
+    "b": {
+      "band": "high",
+      "wind": 4,
+      "inflow": 0
+    },
+    "c": {
+      "band": "high",
+      "wind": 4,
+      "inflow": 1
+    }
+  },
+  "book": {
+    "start": 9,
+    "reserveOptions": [
+      3,
+      4,
+      5
+    ],
+    "initialUse": [
+      0,
+      2,
+      4
+    ],
+    "endFloor": 2,
+    "subsequentAsk": [
+      1,
+      3
+    ],
+    "maxAtT1": 4
+  },
+  "targets": {
+    "table": {
+      "maxBranches": 3,
+      "append": true
+    },
+    "flat": {
+      "maxBranches": 1,
+      "append": true
+    }
+  },
+  "events": [
+    {
+      "device": "flat",
+      "kind": "accepted",
+      "liveId": "r0",
+      "at": 0,
+      "reserve": 4,
+      "firstUse": 2
+    },
+    {
+      "device": "table",
+      "kind": "loaded",
+      "liveId": "r1",
+      "at": 0,
+      "observable": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "device": "watch",
+      "kind": "observed",
+      "at": 1,
+      "band": "high"
+    },
+    {
+      "device": "desk",
+      "kind": "extra",
+      "at": 1,
+      "min": 3,
+      "canCancel": true
+    },
+    {
+      "device": "flat",
+      "kind": "executed",
+      "at": 1,
+      "liveId": "r0",
+      "used": 1
+    },
+    {
+      "device": "watch",
+      "kind": "refined",
+      "at": 2,
+      "world": "c",
+      "relatedAt": 1
+    },
+    {
+      "device": "flat",
+      "kind": "append",
+      "at": 2,
+      "liveId": "r0",
+      "firstUse": 2
+    },
+    {
+      "device": "table",
+      "kind": "observed",
+      "at": 1,
+      "liveId": "r1",
+      "band": "high"
+    }
+  ]
+}

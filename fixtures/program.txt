@@ -1,0 +1,6 @@
+resource water = 9;
+worlds a: wind=1, inflow=2; b: wind=4, inflow=0; c: wind=4, inflow=1;
+observe wind-band at t1: low={a}; high={b,c};
+commit at t0 reserve [3,5];
+choose at t1 use water only after wind-band;
+maintain promised reserve with remaining water through t2;
